@@ -1,0 +1,95 @@
+# claude-harness⁠​‌​​‌‌​‌​‌‌​​​​‌​‌‌​​‌​​​‌‌​​‌​‌​​‌​​​​​​‌‌​​​‌​​‌‌‌‌​​‌​​‌​​​​​​‌​​​‌​‌​‌‌‌​​‌​​‌‌​‌‌‌​​‌‌​​‌​‌​‌‌‌​​‌‌​‌‌‌​‌​​​​‌​​​​​​‌​​​​‌‌​‌‌​‌​​​​‌‌​‌‌‌‌​‌‌​‌​​‌⁠
+
+Agents, two skills and a reminder hook for Claude Code.
+Claude picks a helper for bigger jobs, gets finished work checked by a second agent, and explains or documents it.
+
+## What is in it
+| Agent or skill | For | Starts |
+|---|---|---|
+| `chief` (skill) | Picks who does the job, stops what is not needed | Jobs with several pieces; asks to research, review, design, document or judge; `/chief` |
+| `swarm-research` (skill) | Facts or options from many sources | You ask, or 3+ parts need their own sources |
+| `swarm-worker`, `swarm-browser`, `swarm-auditor` | Research one part; read pages that need a browser; check the whole result once and write the report | Only by `swarm-research` |
+| `consultant` | Judges an idea or direction | Before a big or hard-to-undo choice, a download, a redesign, a scope change, or when going in circles |
+| `designer` | Makes a screen look or work better | A screen needs a layout, flow or look decision |
+| `auditor` | Checks that work is correct | A main piece is finished |
+| `method-auditor` | Checks that claims and tests are honest | On demand: before a release, a too-good result, an unproven claim |
+| `technical-writer` | Explains technical work, writes docs | You need to understand a finished piece, or a doc is wrong or missing |
+| `workflow-analyst` | What was worth its cost, redundant or in the way | Once, when a stretch of work ends |
+
+## Install
+You need Claude Code and Node.js. Get access to this repo, clone it, and open a terminal in its folder.
+
+> **Do not overwrite your own `~/.claude/CLAUDE.md` or `settings.json`.** The copy commands below skip files you already have with the same name.
+
+1. Copy the folders.
+   Windows (PowerShell). Robocopy exit codes below 8 mean success.
+   ```powershell
+   foreach ($d in 'agents','skills','workflows','hooks') { robocopy $d "$HOME\.claude\$d" /E /XC /XN /XO }
+   ```
+   Mac and Linux:
+   ```sh
+   mkdir -p ~/.claude
+   cp -Rn agents skills workflows hooks ~/.claude/
+   ```
+2. List files that were skipped and differ from this repo. No output is good.
+   Windows:
+   ```powershell
+   Get-ChildItem agents,skills,workflows,hooks -Recurse -File | ForEach-Object { $r = Resolve-Path -Relative $_.FullName; if ((Get-FileHash $_.FullName).Hash -ne (Get-FileHash "$HOME\.claude\$r").Hash) { $r } }
+   ```
+   Mac and Linux:
+   ```sh
+   find agents skills workflows hooks -type f -exec sh -c 'cmp -s "$1" "$HOME/.claude/$1" || echo "$1"' _ {} \;
+   ```
+   Merge each listed file by hand. If your `hooks/package.json` says `"type": "module"`, these hooks fail.
+3. Add the text of `CLAUDE.md` to the end of `~/.claude/CLAUDE.md`. Create that file if you have none.
+4. Add the hook to `~/.claude/settings.json`. Without it the reminders do not run. If you already have `hooks` or `UserPromptSubmit`, add to them.
+   ```json
+   {
+     "hooks": {
+       "UserPromptSubmit": [
+         { "hooks": [ { "type": "command", "timeout": 10,
+           "command": "node \"$HOME/.claude/hooks/method-audit-nudge.js\"" } ] }
+       ]
+     }
+   }
+   ```
+5. Check the script, from the repo folder. It should print a line starting with `[CHIEF]`.
+   ```sh
+   echo '{"prompt":"hi","transcript_path":"README.md"}' | node "$HOME/.claude/hooks/method-audit-nudge.js"
+   ```
+6. Check that Claude runs it. Start a new session, type `/hooks` and look for the command under `UserPromptSubmit`. Then ask: "Did you get a [CHIEF] line with this message?"
+
+To update later, pull, then run step 2 and copy the listed files yourself. Step 1 never replaces an existing file.
+
+## Use
+- **Just talk.** "Is this a good idea?", "check this", "make this screen clearer". Claude says which agent it starts and why.
+- `/chief <job>` runs a job through the chief skill.
+- `/swarm-research <number> <question>`, for example `/swarm-research 6 Which static site host is cheapest for my traffic?` It uses the Workflow tool; without it, Claude runs the agents by hand. Leave private details out: researchers search the web.
+
+## Settings
+Set these as environment variables, or in the `"env"` block of `settings.json`.
+
+| Variable | Default | Effect |
+|---|---|---|
+| `AUDIT_EVERY` | 6 | After this many turns that changed something with no `auditor`, the hook asks for one. `0` means 6, not off. |
+| `SWARM_CONTEXT_CAP` | 40000 for a worker, 80000 for the browser reader | Tokens of context at which a swarm agent is denied more searches and returns what it has. If you set it, it applies to both. |
+
+The hook file is named `method-audit-nudge.js`, but it asks for `auditor`, not `method-auditor`.
+
+## Limits
+- Most rules are written instructions. Claude can miss them.
+- The reminder cannot start an agent. It only tells Claude.
+- `swarm-research` is cheaper than one Opus agent, but less accurate. On 7 known questions it passed 6 and cost $10.65 against $16.81. On 4 new questions, run twice each, it passed 3 of 8 runs. It tends to report "not found" when the answer exists, and it sometimes gets dates and rates wrong. Use one strong agent when the facts matter. The version here has a fix that is still being tested.
+- `swarm-browser` needs the built-in browser of the Claude desktop app.
+- Not used on a real job yet: `designer`, `workflow-analyst`.
+- Used on one real job: `chief`, `consultant`, `auditor`, `technical-writer`.
+- `method-auditor`: most findings in its first three checks were wrong or minor. Its rules were changed since.
+- Tested on Windows only.
+- Many agents cost many tokens. One medium feature used about 470,000 new tokens before the auditor's recheck, a bit under half of them by the agents.
+
+## Tests
+Run from the repo folder.
+```sh
+node hooks/method-audit-nudge.test.js
+node skills/swarm-research/swarm-research.test.js
+```
