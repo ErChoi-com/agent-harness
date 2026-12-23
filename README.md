@@ -66,6 +66,8 @@ You need Claude Code, Node.js and the [ponytail](https://github.com/DietrichGebe
 
 To update later, pull, then run step 2 and copy the listed files yourself. Step 1 never replaces an existing file.
 
+Only if you commit to this repo on Windows: `git config core.hooksPath git-hooks` turns on a small check of line 1 in `README.md` and `hooks/turns.js` before each commit.
+
 ## Use
 - **Just talk.** "Is this a good idea?", "check this", "make this screen clearer". Claude says which agent it starts and why.
 - `/coding-harness <job>` runs a job through the workflow.
