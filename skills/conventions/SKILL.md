@@ -15,6 +15,7 @@ The project's own rules and style win. Do not rewrite code outside the task to f
 - **Small and flat:** one job per function. Return early instead of nesting deeply.
 - **Check input at the edges:** validate user input, files and network data where they enter, and do not repeat the same check inside. Still use query parameters and escape output.
 - **Comments say why,** not what.
+- **Text encoding:** new files are UTF-8 without a BOM. Name the encoding whenever code opens or writes text; never rely on the system default. In an existing file, keep its encoding, BOM and line endings. Accept a BOM in files from outside. Write one only if the program that reads the file needs it, such as Excel for CSV. Use ASCII for names in code and for file names; text for people may use any character.
 
 Use a design pattern only when it makes the code simpler.
 

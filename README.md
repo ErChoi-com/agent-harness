@@ -8,7 +8,7 @@ Claude picks a helper for bigger jobs, gets finished work checked by a second ag
 | Agent or skill | For | Starts |
 |---|---|---|
 | `coding-harness` (skill) | Runs the job in order: understand, decide, find out, build, check, explain, look back. Picks who does each step, skips what is not needed. Moves work with another goal to a separate session | Jobs with several pieces; asks to research, review, design, document, explain or judge; `/coding-harness` |
-| `conventions` (skill) | Eight programming conventions for any language | Before code is written or reviewed |
+| `conventions` (skill) | Nine programming conventions for any language | Before code is written or reviewed |
 | `swarm-research` (skill) | Overviews, long lists and stable facts from many sources. For purchases, prices, rules and deadlines the harness uses one Opus agent instead | You ask, or 3+ parts need their own sources |
 | `swarm-worker`, `swarm-browser`, `swarm-auditor` | Research one part; read pages that need a browser; check the whole result once and write the report | Only by `swarm-research` |
 | `consultant` | Judges an idea or direction | Before a big or hard-to-undo choice, a download, a redesign, a scope change, or when going in circles |
