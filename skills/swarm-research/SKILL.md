@@ -1,7 +1,7 @@
 ---
 name: swarm-research
 argument-hint: "[number of researchers] <question>"
-description: Research a question with a swarm of cheap workers. Each worker owns one narrow slice, stops when it is answered or its context is full, and gets a second worker only for the parts still missing. A higher-tier model checks the whole result once at the end and writes the report. The user can set the number of researchers, for example "/swarm-research 6 <question>" or "use 10 researchers". Use for "/swarm-research", "swarm this", or research that needs many sources. Not for a question that a few searches can answer.
+description: Research a question with a swarm of cheap workers. Each worker owns one narrow slice, stops when it is answered or its context is full, and gets a second worker only for the parts still missing. A higher-tier model checks the whole result once at the end and writes the report. The user can set the number of researchers, for example "/swarm-research 6 <question>" or "use 10 researchers". Use for "/swarm-research", "swarm this", or a broad overview that needs many sources. Not for a question that a few searches can answer, and not for a choice where a wrong price, date or rule costs the user money, time or safety: one Opus agent does that better, unless the user asks for the swarm.
 ---
 
 # Swarm research

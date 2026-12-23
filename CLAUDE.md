@@ -5,4 +5,4 @@
 - Fix must-fix findings at the root cause. Then send the repairs back to the same auditor once with SendMessage. No more rounds after that. Tell the user how many smaller faults are left.
 - When a job has a `consultant`, it leads on priorities and direction. You may decide otherwise, but tell the user that you did and why. The user has the final say. The auditor decides nothing; it reports.
 - Skipped or unchecked never counts as passed.
-- For a job with several pieces, or before you start more than one agent, load the `chief` skill.
+- For a job with several pieces, or before you start more than one agent, load the `coding-harness` skill.

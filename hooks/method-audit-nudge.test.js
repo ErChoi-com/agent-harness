@@ -57,8 +57,8 @@ assert.equal(run([...both, late('a1', 'completed'), ended('b2', 'completed'), en
 for (const end of [[...stop('a1'), ...stop('b2')], [ended('a1', 'stopped'), ended('b2', 'failed')], [late('a1', 'killed'), late('b2', 'failed')]]) {
   assert(run([...both, ...end]).includes('[AUDIT DUE] 7'));
 }
-const ask = prompt => spawnSync(process.execPath, [path.join(__dirname, 'method-audit-nudge.js')], { input: JSON.stringify({ transcript_path: f, prompt }), encoding: 'utf8' }).stdout.includes('[CHIEF]');
+const ask = prompt => spawnSync(process.execPath, [path.join(__dirname, 'method-audit-nudge.js')], { input: JSON.stringify({ transcript_path: f, prompt }), encoding: 'utf8' }).stdout.includes('[HARNESS]');
 for (const t of ['izzat a smart thing to do', 'this shit feels off', 'ok', '<div> why is this off?', '/c/Users/x/a.png make it look better', '<pasted_content id="1">x</pasted_content id="1"> is this right?']) assert(ask(t), t);
-for (const t of ['/chief check this', '/compact', '<command-name>/clear</command-name>', '<agent-message>check this</agent-message>', 'Another session sent a message:\n<cross-session-message from="a">x</cross-session-message>']) assert(!ask(t), t);
+for (const t of ['/coding-harness check this', '/compact', '<command-name>/clear</command-name>', '<agent-message>check this</agent-message>', 'Another session sent a message:\n<cross-session-message from="a">x</cross-session-message>']) assert(!ask(t), t);
 fs.rmSync(path.dirname(f), { recursive: true });
 console.log('ok');

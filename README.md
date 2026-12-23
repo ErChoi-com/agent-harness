@@ -6,8 +6,8 @@ Claude picks a helper for bigger jobs, gets finished work checked by a second ag
 ## What is in it
 | Agent or skill | For | Starts |
 |---|---|---|
-| `chief` (skill) | Picks who does the job, stops what is not needed | Jobs with several pieces; asks to research, review, design, document or judge; `/chief` |
-| `swarm-research` (skill) | Facts or options from many sources | You ask, or 3+ parts need their own sources |
+| `coding-harness` (skill) | Runs the job in order: understand, decide, find out, build, check, explain, look back. Picks who does each step, skips what is not needed | Jobs with several pieces; asks to research, review, design, document, explain or judge; `/coding-harness` |
+| `swarm-research` (skill) | Overviews, long lists and stable facts from many sources. For purchases, prices, rules and deadlines the harness uses one Opus agent instead | You ask, or 3+ parts need their own sources |
 | `swarm-worker`, `swarm-browser`, `swarm-auditor` | Research one part; read pages that need a browser; check the whole result once and write the report | Only by `swarm-research` |
 | `consultant` | Judges an idea or direction | Before a big or hard-to-undo choice, a download, a redesign, a scope change, or when going in circles |
 | `designer` | Makes a screen look or work better | A screen needs a layout, flow or look decision |
@@ -53,17 +53,17 @@ You need Claude Code and Node.js. Get access to this repo, clone it, and open a 
      }
    }
    ```
-5. Check the script, from the repo folder. It should print a line starting with `[CHIEF]`.
+5. Check the script, from the repo folder. It should print a line starting with `[HARNESS]`.
    ```sh
    echo '{"prompt":"hi","transcript_path":"README.md"}' | node "$HOME/.claude/hooks/method-audit-nudge.js"
    ```
-6. Check that Claude runs it. Start a new session, type `/hooks` and look for the command under `UserPromptSubmit`. Then ask: "Did you get a [CHIEF] line with this message?"
+6. Check that Claude runs it. Start a new session, type `/hooks` and look for the command under `UserPromptSubmit`. Then ask: "Did you get a [HARNESS] line with this message?"
 
 To update later, pull, then run step 2 and copy the listed files yourself. Step 1 never replaces an existing file.
 
 ## Use
 - **Just talk.** "Is this a good idea?", "check this", "make this screen clearer". Claude says which agent it starts and why.
-- `/chief <job>` runs a job through the chief skill.
+- `/coding-harness <job>` runs a job through the workflow.
 - `/swarm-research <number> <question>`, for example `/swarm-research 6 Which static site host is cheapest for my traffic?` It uses the Workflow tool; without it, Claude runs the agents by hand. Leave private details out: researchers search the web.
 
 ## Settings
@@ -79,10 +79,11 @@ The hook file is named `method-audit-nudge.js`, but it asks for `auditor`, not `
 ## Limits
 - Most rules are written instructions. Claude can miss them.
 - The reminder cannot start an agent. It only tells Claude.
+- In dry-run trials, fresh agents got 21 everyday messages and said which step and agent they would use. 18 matched the answers written beforehand, and none started an agent that was not needed. One round of four was run again, because the agents had not seen the new text yet.
 - `swarm-research` is cheaper than one Opus agent, but less accurate. On 7 known questions it passed 6 and cost $10.65 against $16.81. On 4 new questions, run twice each, it passed 3 of 8 runs. It tends to report "not found" when the answer exists, and it sometimes gets dates and rates wrong. Later fixes helped on one question (about 92% of facts fully right, 0.3% plainly wrong), but on phone plans the version here got 5 of 12 key topics right, against 12 for one Opus agent. Use one strong agent when a mistake costs money.
 - `swarm-browser` needs the built-in browser of the Claude desktop app.
 - Not used on a real job yet: `designer`, `workflow-analyst`.
-- Used on one real job: `chief`, `consultant`, `auditor`, `technical-writer`.
+- Used on one real job: `coding-harness` (an earlier version), `consultant`, `auditor`, `technical-writer`.
 - `method-auditor`: most findings in its first three checks were wrong or minor. Its rules were changed since.
 - Tested on Windows only.
 - Many agents cost many tokens. One medium feature used about 470,000 new tokens before the auditor's recheck, a bit under half of them by the agents.
