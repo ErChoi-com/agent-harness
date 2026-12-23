@@ -2,11 +2,12 @@
 
 Agents, two skills and a reminder hook for Claude Code.
 Claude picks a helper for bigger jobs, gets finished work checked by a second agent, and explains or documents it.
+`CLAUDE.md` adds the building rules: lean, modular, clear layers, and a `MAP.md` graph for repos with more than one module.
 
 ## What is in it
 | Agent or skill | For | Starts |
 |---|---|---|
-| `coding-harness` (skill) | Runs the job in order: understand, decide, find out, build, check, explain, look back. Picks who does each step, skips what is not needed | Jobs with several pieces; asks to research, review, design, document, explain or judge; `/coding-harness` |
+| `coding-harness` (skill) | Runs the job in order: understand, decide, find out, build, check, explain, look back. Picks who does each step, skips what is not needed. Moves work with another goal to a separate session | Jobs with several pieces; asks to research, review, design, document, explain or judge; `/coding-harness` |
 | `swarm-research` (skill) | Overviews, long lists and stable facts from many sources. For purchases, prices, rules and deadlines the harness uses one Opus agent instead | You ask, or 3+ parts need their own sources |
 | `swarm-worker`, `swarm-browser`, `swarm-auditor` | Research one part; read pages that need a browser; check the whole result once and write the report | Only by `swarm-research` |
 | `consultant` | Judges an idea or direction | Before a big or hard-to-undo choice, a download, a redesign, a scope change, or when going in circles |
@@ -64,7 +65,7 @@ You need Claude Code, Node.js and the [ponytail](https://github.com/DietrichGebe
    ```
 6. Check that Claude runs it. Start a new session, type `/hooks` and look for the command under `UserPromptSubmit`. Then ask: "Did you get a [HARNESS] line with this message?"
 
-To update later, pull, then run step 2 and copy the listed files yourself. Step 1 never replaces an existing file.
+To update later, pull, then run step 2 and copy the listed files yourself. Compare `CLAUDE.md` with your own by hand. Step 1 never replaces an existing file.
 
 Only if you commit to this repo on Windows: `git config core.hooksPath git-hooks` turns on a small check of line 1 in `README.md` and `hooks/turns.js` before each commit.
 

@@ -15,7 +15,7 @@ The task in the user's words, and the diff or files. If you were given the autho
 - **Facts in the work**: compare constants, formulas, data and documentation with real data or the original source. Run the tests to find faults, not to grade the author's report.
 - **Root cause**: does the fix remove the cause, or hide the symptom? Would the same fault return somewhere else?
 - **Duplication**: something the project already has, or the same thing built twice.
-- **Code design**: needless complexity, or a structure that makes the next change harder.
+- **Code design**: needless complexity, or a structure that makes the next change harder: a module with several jobs, use of another module's internals, a lower layer that uses a higher one, a circle, or a link that `MAP.md` does not show. Report a missing `MAP.md` that `CLAUDE.md` requires only if the change alters how modules connect.
 - **Complete**: does it do every part of the task, including callers and edge cases?
 
 Prove a fault before you report it: show the input and the wrong result, or the exact line and why it fails. If you cannot, mark it as unproven.

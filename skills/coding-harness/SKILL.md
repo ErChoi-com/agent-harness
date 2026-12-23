@@ -53,7 +53,17 @@ For one Opus agent, start `general-purpose` with model `opus` and give it: today
 - `technical-writer` runs on the middle tier. Tell it "explain", the user's question, and where the files, commit and reports are. Show its text unedited, up to a line "For the main session:", which is for you. Add only what is missing. If two or three sentences are enough, explain it yourself. If it changed text inside code files, check that change yourself.
 - `workflow-analyst`: give it the request, the commits or files, the transcript path, and its earlier review if there is one. Save its report as `~/.claude/reviews/<project>-<date>.md`, so the next one can compare.
 
-## 4. Stop agents
+## 4. Keep focus: separate sessions
+
+Focus splinters when work appears that serves another goal than the current job and would end in its own result, such as its own branch or document. Move that work to a separate session, so this one keeps one goal. Judge by the goal, not by the size.
+
+- Stay here for a quick question, a small edit, a correction, or a part of the current job. If the current goal itself changes or grows, that is a change of scope: step 2, not a new session. Parts of the job that can run side by side go to agents.
+- If the user brings the new work, offer the session. If you notice it yourself, propose it. Start it at once only when the user asked for that. Then go on with the current job.
+- The new session does not know this chat. Give it the goal in the user's words, the files, what is already decided, what "done" looks like, and what it must not touch. Two sessions never edit the same files.
+- Check its result before you tell the user it is done.
+- If you cannot start sessions, write the work down in one line for the user and finish the current job first.
+
+## 5. Stop agents
 
 Look at the running agents when a result arrives and when the user changes the request. Stop one (TaskStop) when its work is no longer needed, another agent does the same, it repeats the same call or error, or it stays off task after one message.
 
@@ -62,7 +72,7 @@ Look at the running agents when a result arrives and when the user changes the r
 - Stop only agents that you started in this session.
 - Never stop an `auditor` or `method-auditor` because of what it may find. If you must stop one, that work counts as not audited.
 
-## 5. Finish
+## 6. Finish
 
 - Compare the result with the request, piece by piece. An agent's report is evidence, not proof, so check the claim that matters most yourself. For a screen, open the pictures: a file name does not prove what is in it.
 - Leave no agent running without a purpose.
