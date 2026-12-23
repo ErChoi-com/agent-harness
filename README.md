@@ -1,4 +1,4 @@
-# claude-harness⁠​‌​​‌‌​‌​‌‌​​​​‌​‌‌​​‌​​​‌‌​​‌​‌​​‌​​​​​​‌‌​​​‌​​‌‌‌‌​​‌​​‌​​​​​​‌​​​‌​‌​‌‌‌​​‌​​‌‌​‌‌‌​​‌‌​​‌​‌​‌‌‌​​‌‌​‌‌‌​‌​​​​‌​​​​​​‌​​​​‌‌​‌‌​‌​​​​‌‌​‌‌‌‌​‌‌​‌​​‌⁠
+# agent-harness⁠​‌​​‌‌​‌​‌‌​​​​‌​‌‌​​‌​​​‌‌​​‌​‌​​‌​​​​​​‌‌​​​‌​​‌‌‌‌​​‌​​‌​​​​​​‌​​​‌​‌​‌‌‌​​‌​​‌‌​‌‌‌​​‌‌​​‌​‌​‌‌‌​​‌‌​‌‌‌​‌​​​​‌​​​​​​‌​​​​‌‌​‌‌​‌​​​​‌‌​‌‌‌‌​‌‌​‌​​‌⁠
 
 Agents, two skills and a reminder hook for Claude Code.
 Claude picks a helper for bigger jobs, gets finished work checked by a second agent, and explains or documents it.
@@ -17,7 +17,7 @@ Claude picks a helper for bigger jobs, gets finished work checked by a second ag
 | `workflow-analyst` | What was worth its cost, redundant or in the way | Once, when a stretch of work ends |
 
 ## Install
-You need Claude Code and Node.js. Get access to this repo, clone it, and open a terminal in its folder.
+You need Claude Code, Node.js and the [ponytail](https://github.com/DietrichGebert/ponytail) plugin by Dietrich Gebert. Ponytail makes Claude write the smallest change that fully works. This repo does not contain a copy; step 4 turns it on. Get access to this repo, clone it, and open a terminal in its folder.
 
 > **Do not overwrite your own `~/.claude/CLAUDE.md` or `settings.json`.** The copy commands below skip files you already have with the same name.
 
@@ -42,7 +42,7 @@ You need Claude Code and Node.js. Get access to this repo, clone it, and open a 
    ```
    Merge each listed file by hand. If your `hooks/package.json` says `"type": "module"`, these hooks fail.
 3. Add the text of `CLAUDE.md` to the end of `~/.claude/CLAUDE.md`. Create that file if you have none.
-4. Add the hook to `~/.claude/settings.json`. Without it the reminders do not run. If you already have `hooks` or `UserPromptSubmit`, add to them.
+4. Add the hook and the ponytail plugin to `~/.claude/settings.json`. Without the hook the reminders do not run. If you already have one of these keys, add to it.
    ```json
    {
      "hooks": {
@@ -50,9 +50,14 @@ You need Claude Code and Node.js. Get access to this repo, clone it, and open a 
          { "hooks": [ { "type": "command", "timeout": 10,
            "command": "node \"$HOME/.claude/hooks/method-audit-nudge.js\"" } ] }
        ]
-     }
+     },
+     "extraKnownMarketplaces": {
+       "ponytail": { "source": { "source": "github", "repo": "DietrichGebert/ponytail" } }
+     },
+     "enabledPlugins": { "ponytail@ponytail": true }
    }
    ```
+   If ponytail does not load in a new session, type `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail`.
 5. Check the script, from the repo folder. It should print a line starting with `[HARNESS]`.
    ```sh
    echo '{"prompt":"hi","transcript_path":"README.md"}' | node "$HOME/.claude/hooks/method-audit-nudge.js"
