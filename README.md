@@ -79,7 +79,7 @@ The hook file is named `method-audit-nudge.js`, but it asks for `auditor`, not `
 ## Limits
 - Most rules are written instructions. Claude can miss them.
 - The reminder cannot start an agent. It only tells Claude.
-- `swarm-research` is cheaper than one Opus agent, but less accurate. On 7 known questions it passed 6 and cost $10.65 against $16.81. On 4 new questions, run twice each, it passed 3 of 8 runs. It tends to report "not found" when the answer exists, and it sometimes gets dates and rates wrong. Use one strong agent when the facts matter. The version here has a fix that is still being tested.
+- `swarm-research` is cheaper than one Opus agent, but less accurate. On 7 known questions it passed 6 and cost $10.65 against $16.81. On 4 new questions, run twice each, it passed 3 of 8 runs. It tends to report "not found" when the answer exists, and it sometimes gets dates and rates wrong. Later fixes helped on one question (about 92% of facts fully right, 0.3% plainly wrong), but on phone plans the version here got 5 of 12 key topics right, against 12 for one Opus agent. Use one strong agent when a mistake costs money.
 - `swarm-browser` needs the built-in browser of the Claude desktop app.
 - Not used on a real job yet: `designer`, `workflow-analyst`.
 - Used on one real job: `chief`, `consultant`, `auditor`, `technical-writer`.
