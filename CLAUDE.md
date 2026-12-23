@@ -6,6 +6,7 @@
 - **Map:** each of the user's repos with more than one module has a `MAP.md`: a small Mermaid graph of the modules in their layers with the allowed links, and one line per module. Not every file. Read it before you change how modules connect, and update it in the same commit. If it is missing, add it with your first change of that kind.
 - **Consistent:** follow the project's style and reuse what exists. Keep each fact in one place.
 - **Honest:** show errors. Never fake data or weaken a test.
+- **Code:** load the `conventions` skill before you write or review program code, unless the edit is trivial.
 
 A project's own `CLAUDE.md` wins over these, except over **Honest**.
 
