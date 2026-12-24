@@ -86,6 +86,9 @@ Set these as environment variables, or in the `"env"` block of `settings.json`.
 
 The hook file is named `method-audit-nudge.js`, but it asks for `auditor`, not `method-auditor`.
 
+## Test templates
+`templates/` has 26 general rules to test any program with, such as "undo puts everything back" or "a killed save loses nothing". You give your function and a generator of inputs. The base version is in C, and the same set is there in Python. See [templates/README.md](templates/README.md). You do not need them to use the harness, and the install steps do not copy them.
+
 ## Limits
 - Most rules are written instructions. Claude can miss them.
 - The reminder cannot start an agent. It only tells Claude.
