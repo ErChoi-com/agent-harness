@@ -17,14 +17,15 @@ Go through the steps in this order. Skip every step the job does not need; most 
 | 1. Understand | you | Always. For a job with several pieces, write down the request in the user's words, what "done" looks like, and the pieces. Show the plan in a few lines and begin. Ask first only if something is costly or hard to undo |
 | 2. Decide | `consultant` | The user wants judgement on an idea, direction or choice. Unasked: before a big or hard-to-undo choice, a download, a full redesign, a change of scope, or when you go in circles |
 | 3. Find out | you, one Opus agent, or `swarm-research` | Facts are missing. See section 2 |
-| 4. Build | you | Code, files and settings |
-| | `designer` | A screen must look better or be easier to use. Not for a change with one clear right answer that you can measure, such as a color value |
-| 5. Check | `auditor` | A main piece is finished, before you call it done, or the user asks if work is correct |
+| 4. Design | `technical-designer` | It is not clear yet how a part should be structured, or existing code is badly structured or keeps breaking in the same way. If a new design did not stop that either, go to `consultant` |
+| | `frontend-designer` | A screen must look better or be easier to use, and the right change is not obvious |
+| 5. Build | you | Always you. The designers only propose |
+| 6. Check | `auditor` | A main piece is finished, before you call it done, or the user asks if work is correct |
 | | `method-auditor` | The user asks if a claim of yours is honest. Unasked: before a release, when a result looks too good, or when a claim that matters has no proof. Never on a timer |
-| 6. Explain | `technical-writer` | The user wants to understand how something works, also when you built it yourself, or wants a document. Unasked: a finished piece has technical details they must understand to use it or decide, or a document became wrong or missing |
-| 7. Look back | `workflow-analyst` | The user asks what is worth its cost, redundant or in the way. Unasked: a stretch of work is finished, meaning several pieces are done and audited, and the user stops or moves on. Never in the middle, and once per stretch |
+| 7. Explain | `technical-writer` | The user wants to understand how something works, also when you built it yourself, or wants a document. Unasked: a finished piece has technical details they must understand to use it or decide, or a document became wrong or missing |
+| 8. Look back | `workflow-analyst` | The user asks what is worth its cost, redundant or in the way. Unasked: a stretch of work is finished, meaning several pieces are done and audited, and the user stops or moves on. Never in the middle, and once per stretch |
 
-A failed check goes back to step 4, then once to the same checker, and no further. A new fact that changes the plan goes back to step 2. `Explore` finds things across many files when you cannot name the place.
+A failed check goes back to step 5, or to step 4 if the design is the cause, then once to the same checker, and no further. A new fact that changes the plan goes back to step 2. `Explore` finds things across many files when you cannot name the place.
 
 ## 2. Find out: which tool
 
@@ -49,7 +50,9 @@ For one Opus agent, start `general-purpose` with model `opus` and give it: today
 - Continue an agent that already knows the subject (SendMessage) instead of starting a new one.
 - `consultant`: keep one for the whole job. Whenever you start or message it, give it the path of this session's file in `~/.claude/method-audits/`, if there is one, and auditor reports unedited. Its "no" to a download stands until the user says otherwise. If you decide against it, tell the user that and why.
 - `method-auditor`: give it only the words "quick check" (middle tier, because the cheapest one misread evidence) or "full audit" (highest tier), the claim in question if there is one, in the user's words, the project folder, the transcript path, and the report path `~/.claude/method-audits/<transcript file name>.md`. If a finding is misleading or has no label, send that report path to the consultant (start one if there is none) and show the user its answer unedited. Tell the user about careless ones in one line.
-- `designer` cannot see the chat. Give it everything the user said about the design, word for word and with dates, because it keeps those words in `user-input.md`. When the user says something new about the design, pass it on the same way. After it reports, start the `auditor` on its work.
+- The designers are read-only and cannot see the chat. Before you start one, write everything the user said about the piece in the project's `docs/design/user-input.md`: exact words, dated, newest last, each marked open, done or dropped with the reason. Never write secrets there. Do the same when the user says something new, and update the marks when a piece is built. This file wins over every other design note.
+- When a design comes back, show the user the proposal in a few lines. Ask first only if it lists a decision for the user. Then build it step by step. If you build something else, say why. Put what the next designer must know in `docs/design/design-notes.md`, at most one page: decisions with a reason, what the user likes, what failed, known problems. Put changed module links in `MAP.md`.
+- For a new screen that also needs new structure, start `technical-designer` first and give its result to `frontend-designer`.
 - `technical-writer` runs on the middle tier. Tell it "explain", the user's question, and where the files, commit and reports are. Show its text unedited, up to a line "For the main session:", which is for you. Add only what is missing. If two or three sentences are enough, explain it yourself. If it changed text inside code files, check that change yourself.
 - `workflow-analyst`: give it the request, the commits or files, the transcript path, and its earlier review if there is one. Save its report as `~/.claude/reviews/<project>-<date>.md`, so the next one can compare.
 

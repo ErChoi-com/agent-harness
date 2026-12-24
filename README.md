@@ -7,12 +7,13 @@ Claude picks a helper for bigger jobs, gets finished work checked by a second ag
 ## What is in it
 | Agent or skill | For | Starts |
 |---|---|---|
-| `coding-harness` (skill) | Runs the job in order: understand, decide, find out, build, check, explain, look back. Picks who does each step, skips what is not needed. Moves work with another goal to a separate session | Jobs with several pieces; asks to research, review, design, document, explain or judge; `/coding-harness` |
+| `coding-harness` (skill) | Runs the job in order: understand, decide, find out, design, build, check, explain, look back. Picks who does each step, skips what is not needed. Moves work with another goal to a separate session | Jobs with several pieces; asks to research, review, design, document, explain or judge; `/coding-harness` |
 | `conventions` (skill) | Nine programming conventions for any language | Before code is written or reviewed |
 | `swarm-research` (skill) | Overviews, long lists and stable facts from many sources. For purchases, prices, rules and deadlines the harness uses one Opus agent instead | You ask, or 3+ parts need their own sources |
 | `swarm-worker`, `swarm-browser`, `swarm-auditor` | Research one part; read pages that need a browser; check the whole result once and write the report | Only by `swarm-research` |
 | `consultant` | Judges an idea or direction | Before a big or hard-to-undo choice, a download, a redesign, a scope change, or when going in circles |
-| `designer` | Makes a screen look or work better | A screen needs a layout, flow or look decision |
+| `technical-designer` | Proposes how to structure a piece of software; read-only | The structure of a part is not clear yet, or existing code is badly structured |
+| `frontend-designer` | Proposes how a screen should look and work; read-only | A screen needs a layout, flow or look decision |
 | `auditor` | Checks that work is correct | A main piece is finished |
 | `method-auditor` | Checks that claims and tests are honest | On demand: before a release, a too-good result, an unproven claim |
 | `technical-writer` | Explains technical work, writes docs | You need to understand a finished piece, or a doc is wrong or missing |
@@ -91,7 +92,7 @@ The hook file is named `method-audit-nudge.js`, but it asks for `auditor`, not `
 - In dry-run trials, fresh agents got 21 everyday messages and said which step and agent they would use. 18 matched the answers written beforehand, and none started an agent that was not needed. One round of four was run again, because the agents had not seen the new text yet.
 - `swarm-research` is cheaper than one Opus agent, but less accurate. On 7 known questions it passed 6 and cost $10.65 against $16.81. On 4 new questions, run twice each, it passed 3 of 8 runs. It tends to report "not found" when the answer exists, and it sometimes gets dates and rates wrong. Later fixes helped on one question (about 92% of facts fully right, 0.3% plainly wrong), but on phone plans the version here got 5 of 12 key topics right, against 12 for one Opus agent, and on national parks 14 of 20, against 18. Use one strong agent when a mistake costs money.
 - `swarm-browser` needs the built-in browser of the Claude desktop app.
-- Not used on a real job yet: `designer`, `workflow-analyst`.
+- Not used on a real job yet: `technical-designer`, `frontend-designer`, `workflow-analyst`.
 - `conventions` was tried once, on a small Python script.
 - Used on one real job: `coding-harness` (an earlier version), `consultant`, `auditor`, `technical-writer`.
 - `method-auditor`: most findings in its first three checks were wrong or minor. Its rules were changed since.
